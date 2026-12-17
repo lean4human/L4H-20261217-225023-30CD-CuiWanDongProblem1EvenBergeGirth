@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "100932a1e1ce4df6aa5ceb0ea64a730cdca86931b9775c792b2723a4b8bd8a0b",
-      "source": {
-        "revision": "094c35bd276826e8e19e91781f71467cd65688bb",
-        "path": "README.md",
-        "sha256": "8008e938327a23dddc2a7e10f8cdfbc030fef0cc872f90d2d9d10e67b7e1a8e7",
-        "authors": [
-          "Ruiyi Cui",
-          "Liangxia Wan",
-          "Fengming Dong"
-        ],
-        "locator": "arXiv:2602.06747v1, Problem 1, p. 2",
-        "prior_credit": "Ruiyi Cui, Liangxia Wan and Fengming Dong posed Problem 1. Their Theorem 6 proves eventual strict inequality for linear uniform hypergraphs of even girth. The pinned Trureturing Lean proof CuiWanDong.problem1_refutation refutes the general assertion using a ten-vertex hypergraph of Berge girth four whose DP and ordinary coloring counts agree for every number of colors of at least two."
-      },
       "reading": {
         "en": {
           "statement": "Let $H=(V,E)$ be a finite simple hypergraph with a nonempty vertex set, where $E$ is a set of subsets of $V$ and every edge has at least two vertices. Suppose $H$ has finite even Berge girth. Must there exist a positive integer $N$, which may depend on $H$, such that $P_{\\mathrm{DP}}(H,k)<P(H,k)$ for every integer $k\\ge N$?",
@@ -37,7 +23,45 @@
           "title": "崔、万、董的问题 1：偶 Berge 围长与 DP 着色",
           "value": "问题 1 考察当超边大小可以不同时，偶 Berge 围长是否蕴含最终严格不等式。所引反例的两条较短路径使用三元超边，较长路径使用二元超边。对于每个至少含两种颜色的颜色集，自然覆盖都达到允许着色数的最小值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Length two is permitted when two distinct edges meet in two distinct vertices. The length-one degeneracy of the printed cyclic incidence formula is excluded by the conventional minimum of two, which is explicitly stated in the README and Lean. An acyclic hypergraph cannot meet HasBergeGirth, and an empty edge type cannot supply a cycle. Finite nonempty V permits singleton hypergraphs, which cannot have an eligible cycle. At k = 1 every hypergraph with an edge has zero proper colorings and the natural cover has zero allowed colorings. The positive eventual threshold can exceed one. The definitions extend to k = 0, which lies outside the quantified conclusion.",
+        "correspondence": {
+          "conclusion": "For each hypergraph of finite even Berge girth there exists a positive natural number N such that the DP count is strictly smaller than the ordinary proper-coloring count for every natural k at or above N. Since N is positive, these k are exactly the permitted positive integers above that threshold.",
+          "correspondence": "Each source edge is represented by its finite subset of V and the injective indexing gives precisely a set of edges. Distinct cycle vertices and edges are preserved by the cyclic shift from predecessor to successor indexing. The cover family is partitioned by its edge domains. Evaluation at any edge vertex is injective on its forbidden maps, so there are at most k on that edge. The unrestricted cover type includes the empty family and the natural cover. The range of allowed-coloring counts is inhabited and has a least element in the naturals. The final binders reproduce the quantifier order of Problem 1. All substantive declarations match those in the pinned problem1Claim after qualification and whitespace normalization.",
+          "definitions": "The target defines a Berge cycle through an injective cyclic vertex list and injective edge list of length at least two. Girth is the attained minimum of all such lengths. The palette is the positive naturals at most k. Ordinary colorings are total maps nonconstant on every edge. A cover specifies a finite family of forbidden edge-domain maps whose distinct members disagree at every coordinate. The DP count minimizes the number of total maps avoiding all forbidden restrictions.",
+          "hypotheses": "The universally quantified hypergraph has a finite nonempty vertex type and finite edge index type, an injective map from edge indices to vertex finsets, and at least two vertices in each edge. The girth is finite, witnessed by a cycle, and even. Mixed edge sizes, nested edges, isolated vertices and disconnected hypergraphs are included under the explicit source definition.",
+          "reviewer": "site-review-0tgcztUSFcwGdw_1Q48zWMRyCOCLH-5gV_ZtG1kQZXc",
+          "scope": "This review concerns 30CD revision 1 and its English and Simplified Chinese publication. The target is the affirmative assertion in Problem 1. Theorem 6 supplies the linear uniform special case. The cited prior solution refutes that affirmative assertion. Problem 2 and the printed Theorem 9 involve the shortest cycle through a given edge, and Theorem 9 also imposes a component condition after deleting the edge. Their source evidence is discussed independently in the audit. Problem 3 concerns joins and lies outside this target.",
+          "source_statement": "Ruiyi Cui, Liangxia Wan and Fengming Dong, DP color functions versus chromatic polynomials for hypergraphs (I), arXiv:2602.06747v1, 6 February 2026, Problem 1, p. 2 (Original.txt lines 75–87), including the definition of the eventual strict inequality. Standing hypotheses and ordinary colorings are in §2 and §2.1, p. 3 (lines 105–121). The DP-cover definitions are in §2.2, pp. 4–5 (lines 147–187). https://arxiv.org/pdf/2602.06747v1#page=2"
+        },
+        "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.NatCard and Mathlib.Order.Lattice.Nat and defines its own hypergraph, cycle, cover and counting notions. Lean's Fin, Finset, subtype, Nat.card, Set.range and natural-number sInf supply the representations. The prior formal solution is Trureturing's CuiWanDong.problem1_refutation, commit 3d3f655a46a5c41172f47487202b4eaab4329c88, blob 60d9b0c0ade211fce5870418e7fdc9b97656b31b. The relevant claim is at lines 813–816, and the final two witness theorems and refutation are at lines 970–984. https://github.com/the-omega-institute/trureturing/blob/3d3f655a46a5c41172f47487202b4eaab4329c88/D5/S0/Certificates/Hypergraphs/CuiWanDongProblem1.lean#L813-L822 https://github.com/the-omega-institute/trureturing/blob/3d3f655a46a5c41172f47487202b4eaab4329c88/D5/S0/Certificates/Hypergraphs/CuiWanDongProblem1.lean#L970-L984",
+        "domains": "Finite nonempty vertex sets, finite sets of distinct edges of cardinality at least two, all natural cycle lengths at least two, finite attained even girth, positive integer thresholds and all integer palette sizes at or above the positive threshold. Finite sets of arbitrary cardinality are represented up to relabeling by types in Type. All edge-domain matching families are included, both partial and perfect.",
+        "evidence": {
+          "audit_sha256": "ab02d82b84ceee124d09f036370b39758a7e091ffdfb61a3264a88737423c1b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e197353c4999aca295d5df3ecf1f51ca788c6c8543d523eb13881a518e7c70d"
+        },
+        "nonvacuity": "The pinned witness has ten vertices and seven edges, four triples on two paths of length two and three pairs on a third path of length three. Its four-cycle uses s,u,t,v. It has no cycles of length two or three, and all seven edge sets are distinct and of size two or three. It therefore satisfies the hypotheses at girth four. The pinned theorem establishes equal DP and ordinary counts for every k ≥ 2, exhibiting failure at max(N,2) for every candidate N.",
+        "preparer": "site-publication-094c35bd276826e8e19e91781f71467cd65688bb",
+        "reviewer": "site-review-0tgcztUSFcwGdw_1Q48zWMRyCOCLH-5gV_ZtG1kQZXc",
+        "source_sha256": "8008e938327a23dddc2a7e10f8cdfbc030fef0cc872f90d2d9d10e67b7e1a8e7",
+        "target_digest": "100932a1e1ce4df6aa5ceb0ea64a730cdca86931b9775c792b2723a4b8bd8a0b"
+      },
+      "source": {
+        "authors": [
+          "Ruiyi Cui",
+          "Liangxia Wan",
+          "Fengming Dong"
+        ],
+        "locator": "arXiv:2602.06747v1, Problem 1, p. 2",
+        "path": "README.md",
+        "prior_credit": "Ruiyi Cui, Liangxia Wan and Fengming Dong posed Problem 1. Their Theorem 6 proves eventual strict inequality for linear uniform hypergraphs of even girth. The pinned Trureturing Lean proof CuiWanDong.problem1_refutation refutes the general assertion using a ten-vertex hypergraph of Berge girth four whose DP and ordinary coloring counts agree for every number of colors of at least two.",
+        "revision": "094c35bd276826e8e19e91781f71467cd65688bb",
+        "sha256": "8008e938327a23dddc2a7e10f8cdfbc030fef0cc872f90d2d9d10e67b7e1a8e7"
+      },
+      "state": "ready",
+      "target_digest": "100932a1e1ce4df6aa5ceb0ea64a730cdca86931b9775c792b2723a4b8bd8a0b"
     }
   }
 }
