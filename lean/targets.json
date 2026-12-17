@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-225023-30CD-CuiWanDongProblem1EvenBergeGirth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "100932a1e1ce4df6aa5ceb0ea64a730cdca86931b9775c792b2723a4b8bd8a0b",
+      "source": {
+        "revision": "094c35bd276826e8e19e91781f71467cd65688bb",
+        "path": "README.md",
+        "sha256": "8008e938327a23dddc2a7e10f8cdfbc030fef0cc872f90d2d9d10e67b7e1a8e7",
+        "authors": [
+          "Ruiyi Cui",
+          "Liangxia Wan",
+          "Fengming Dong"
+        ],
+        "locator": "arXiv:2602.06747v1, Problem 1, p. 2",
+        "prior_credit": "Ruiyi Cui, Liangxia Wan and Fengming Dong posed Problem 1. Their Theorem 6 proves eventual strict inequality for linear uniform hypergraphs of even girth. The pinned Trureturing Lean proof CuiWanDong.problem1_refutation refutes the general assertion using a ten-vertex hypergraph of Berge girth four whose DP and ordinary coloring counts agree for every number of colors of at least two."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $H=(V,E)$ be a finite simple hypergraph with a nonempty vertex set, where $E$ is a set of subsets of $V$ and every edge has at least two vertices. Suppose $H$ has finite even Berge girth. Must there exist a positive integer $N$, which may depend on $H$, such that $P_{\\mathrm{DP}}(H,k)<P(H,k)$ for every integer $k\\ge N$?",
+          "title": "Cui, Wan and Dong’s Problem 1 on even Berge girth and DP coloring",
+          "value": "Problem 1 asks whether even Berge girth forces eventual strict inequality when edge sizes may vary. In the pinned counterexample, the two shorter paths use edges of size three and the longer path uses edges of size two. The natural cover attains the minimum allowed-coloring count for every palette of size at least two."
+        },
+        "zh": {
+          "statement": "设 $H=(V,E)$ 是顶点集非空的有限简单超图，$E$ 是由 $V$ 的子集组成的集合，每条超边至少含两个顶点。假设 $H$ 的 Berge 围长是有限偶数。是否必存在一个可依赖于 $H$ 的正整数 $N$，使得对每个整数 $k\\ge N$ 都有 $P_{\\mathrm{DP}}(H,k)<P(H,k)$？",
+          "title": "崔、万、董的问题 1：偶 Berge 围长与 DP 着色",
+          "value": "问题 1 考察当超边大小可以不同时，偶 Berge 围长是否蕴含最终严格不等式。所引反例的两条较短路径使用三元超边，较长路径使用二元超边。对于每个至少含两种颜色的颜色集，自然覆盖都达到允许着色数的最小值。"
+        }
+      }
+    }
+  }
 }
